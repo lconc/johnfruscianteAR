@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Book AR</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="viewer">
+  <div id="ar"></div>
+
+  <div id="start" class="overlay">
+    <div class="panel">
+      <h1>Book AR</h1>
+      <p id="startMsg">Point your phone at a page of the book to bring it to life.</p>
+      <button id="startBtn" class="btn big" disabled>Loading…</button>
+      <p class="muted small">Turn your sound on. You'll be asked for camera access.</p>
+    </div>
+  </div>
+
+  <div id="hud" hidden>
+    <div id="hint">Point the camera at a page</div>
+    <button id="muteBtn" class="btn round" aria-label="Mute">🔊</button>
+  </div>
+
+  <script type="module" src="/viewer.js"></script>
+</body>
+</html>

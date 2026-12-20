@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book AR · Admin</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="admin">
+  <header class="bar">
+    <h1>Book AR · Admin</h1>
+    <a class="btn ghost" href="/" target="_blank">Open viewer ↗</a>
+  </header>
+
+  <main>
+    <section id="status" class="status"></section>
+
+    <section class="card">
+      <h2>Add a page</h2>
+      <form id="addForm">
+        <label>Page image (photo or scan of the book page)
+          <input type="file" name="image" accept="image/*" required />
+        </label>
+        <label>Name
+          <input type="text" name="name" placeholder="e.g. Page 12 – intro" />
+        </label>
+        <label>Audio or video to play
+          <input type="file" name="media" accept="audio/*,video/*" />
+        </label>
+        <fieldset class="opts">
+          <label class="inline"><input type="checkbox" name="loop" checked /> Loop</label>
+          <label class="inline"><input type="checkbox" name="restartOnFound" /> Restart from the beginning each time the page is found</label>
+          <label class="inline">Video fit
+            <select name="fit">
+              <option value="cover" selected>Cover the page (crop)</option>
+              <option value="contain">Fit inside the page</option>
+              <option value="stretch">Stretch to the page</option>
+            </select>
+          </label>
+        </fieldset>
+        <button class="btn" type="submit">Add page</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Pages <span id="count" class="muted"></span></h2>
+      <div id="list" class="grid"></div>
+    </section>
+  </main>
+
+  <template id="itemTpl">
+    <article class="card item">
+      <img class="thumb" alt="" />
+      <div class="body">
+        <input class="name" type="text" />
+        <div class="media muted"></div>
+        <div class="preview"></div>
+        <fieldset class="opts">
+          <label class="inline"><input type="checkbox" class="loop" /> Loop</label>
+          <label class="inline"><input type="checkbox" class="restartOnFound" /> Restart when found</label>
+          <label class="inline">Fit
+            <select class="fit">
+              <option value="cover">Cover</option>
+              <option value="contain">Fit inside</option>
+              <option value="stretch">Stretch</option>
+            </select>
+          </label>
+        </fieldset>
+        <div class="actions">
+          <label class="btn ghost small">Replace media<input type="file" class="replaceMedia" accept="audio/*,video/*" hidden /></label>
+          <label class="btn ghost small">Replace image<input type="file" class="replaceImage" accept="image/*" hidden /></label>
+          <button class="btn ghost small removeMedia" type="button">Remove media</button>
+          <button class="btn danger small delete" type="button">Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
