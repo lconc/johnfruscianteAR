@@ -45,8 +45,8 @@ function toState(row) {
 // ---------- public (phone viewer) ----------
 export async function getScene() {
   const [state, rows] = await Promise.all([
-    supabase.from('app_state').select('*').eq('id', 1).maybeSingle().then(check),
-    supabase.from('targets').select('*').then(check),
+    supabase.from('bookar_app_state').select('*').eq('id', 1).maybeSingle().then(check),
+    supabase.from('bookar_targets').select('*').then(check),
   ]);
   const st = toState(state);
   const byId = new Map(rows.map((r) => [r.id, toTarget(r)]));
@@ -94,8 +94,8 @@ async function removeFiles(paths) {
 
 export async function listTargets() {
   const [state, rows] = await Promise.all([
-    supabase.from('app_state').select('*').eq('id', 1).maybeSingle().then(check),
-    supabase.from('targets').select('*').order('created_at').then(check),
+    supabase.from('bookar_app_state').select('*').eq('id', 1).maybeSingle().then(check),
+    supabase.from('bookar_targets').select('*').order('created_at').then(check),
   ]);
   return { targets: rows.map(toTarget), state: toState(state) };
 }
@@ -112,7 +112,7 @@ export async function createTarget({ name, image, width, height, media, options 
   }
   const row = check(
     await supabase
-      .from('targets')
+      .from('bookar_targets')
       .insert({ name, image_path: imagePath, width, height, options, ...mediaFields })
       .select()
       .single(),
@@ -142,12 +142,12 @@ export async function updateTarget(target, fields) {
     Object.assign(patch, { media_path: null, media_type: null, media_name: null });
     oldFiles.push(target.media?.path);
   }
-  check(await supabase.from('targets').update(patch).eq('id', target.id));
+  check(await supabase.from('bookar_targets').update(patch).eq('id', target.id));
   await removeFiles(oldFiles);
 }
 
 export async function deleteTarget(target) {
-  check(await supabase.from('targets').delete().eq('id', target.id));
+  check(await supabase.from('bookar_targets').delete().eq('id', target.id));
   await removeFiles([target.imagePath, target.media?.path]);
 }
 
@@ -156,7 +156,7 @@ export async function publishMind(data, order, previousMindPath) {
   const path = await uploadFile('mind', file);
   check(
     await supabase
-      .from('app_state')
+      .from('bookar_app_state')
       .update({ mind_path: path, target_order: order, compiled_at: new Date().toISOString() })
       .eq('id', 1),
   );

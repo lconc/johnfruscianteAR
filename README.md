@@ -9,26 +9,32 @@ The **admin** (`/admin`) lets you upload page images and connect each one to an 
 
 - Image tracking runs in the phone's browser with [MindAR](https://github.com/hiukim/mind-ar-js) + three.js. No app install.
 - Hosting: a static site on **Cloudflare Workers** (no server code).
-- Data: **Supabase**. Table `targets` (pages + media), table `app_state` (the published tracker), storage bucket
-  `book-ar` (images, media, `.mind` file), Supabase Auth for the admin login.
+- Data: **Supabase**, in the shared project "apps". Everything is prefixed so it can't clash with the other apps:
+  table `bookar_targets` (pages + media), table `bookar_app_state` (the published tracker), table `bookar_admins`,
+  storage bucket `book-ar` (images, media, `.mind` file). Admin login uses the project's Supabase Auth users.
 
 ## Setup
 
-### 1. Supabase
+### 1. Supabase (existing project "apps")
 
-1. Create a new project at [supabase.com/dashboard](https://supabase.com/dashboard).
+1. Open the **apps** project at [supabase.com/dashboard](https://supabase.com/dashboard).
 2. **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), click **Run**.
-   It creates the tables, the `book-ar` storage bucket and the security rules: everyone can view, only admins can change.
-3. **Authentication → Users → Add user → Create new user**: your email and a password, tick **Auto Confirm User**.
-4. Back in **SQL Editor**, make that user an admin (put your email in):
+   It only adds new `bookar_` tables, a `book-ar` bucket and their security rules: everyone can view, only Book AR
+   admins can change. It doesn't touch the other apps' tables, users or settings.
+3. Make yourself a Book AR admin. If you already have a user in this project (from another app), use that email.
+   If not, add one first under **Authentication → Users → Add user** (tick **Auto Confirm User**). Then in the SQL Editor:
    ```sql
-   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+   insert into public.bookar_admins (user_id) select id from auth.users where email = 'you@example.com';
    ```
-5. Optional but recommended: **Authentication → Sign In / Providers**, turn off **Allow new users to sign up**.
-6. **Storage → Settings**: check the global file size limit. On the free plan one file can be at most 50 MB,
-   so compress long videos (720p H.264 MP4 is plenty for a page).
-7. Copy the **Project URL** and the **publishable key** (Project Settings → API Keys; the older "anon public" key also works)
+   Other users of the project can sign in, but they can't change anything in Book AR.
+4. **Storage → Settings**: check the global file size limit. On the free plan one file can be at most 50 MB,
+   so compress long videos (720p H.264 MP4 is plenty for a page). This setting is shared with the other apps.
+5. Copy the **Project URL** and the **publishable key** (Project Settings → API Keys; the older "anon public" key also works)
    into [`public/config.js`](public/config.js) and commit. Both are meant to be public. Never use the secret / service_role key.
+   Your other apps probably already use these same two values.
+
+Note: Supabase combines storage rules from all apps. If another app has a rule like "any signed-in user can upload
+to any bucket", that also applies to `book-ar`. Rules that name their own bucket are fine.
 
 ### 2. Cloudflare
 
