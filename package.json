@@ -1,24 +1,10 @@
 {
   "name": "johnfrusciante-ar",
   "version": "1.0.0",
-  "description": "Book image-tracking AR web app (MindAR): play audio or video when a page is recognized",
-  "main": "server.js",
+  "private": true,
+  "description": "Book image-tracking AR web app (MindAR + Supabase, hosted on Cloudflare)",
   "scripts": {
-    "start": "node server.js",
-    "start:https": "HTTPS=1 node server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^5.3.0",
-    "mind-ar": "^1.2.5",
-    "multer": "^2.5.0",
-    "selfsigned": "^5.5.0",
-    "three": "^0.160.0"
-  },
-  "type": "module",
-  "engines": {
-    "node": ">=20"
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
   }
 }

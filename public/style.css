@@ -37,7 +37,7 @@ h1, h2 { margin: 0 0 .6em; font-weight: 650; }
 form { display: grid; gap: .9rem; }
 label { display: grid; gap: .35rem; font-size: .9rem; color: var(--muted); }
 label.inline { display: flex; align-items: center; gap: .45rem; }
-input[type=text], select {
+input[type=text], input[type=email], input[type=password], select {
   background: #111116; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: .55em .7em; font: inherit;
 }
 input[type=file] { color: var(--text); }
@@ -68,3 +68,7 @@ html:has(.viewer) { height: 100%; }
 #hud > * { pointer-events: auto; }
 #hint { background: rgba(0,0,0,.55); padding: .55em 1em; border-radius: 999px; font-size: .95rem; backdrop-filter: blur(6px); }
 #hint.active { background: rgba(232,72,59,.85); }
+.row { display: flex; gap: .5rem; }
+.card.narrow { max-width: 420px; margin: 3rem auto; width: 100%; }
+.error { color: #ff8a80; margin: 0; min-height: 1.2em; }
+[hidden] { display: none !important; }

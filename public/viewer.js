@@ -2,7 +2,8 @@
 // - audio: plays while the page is in view
 // - video: drawn on a plane that covers the tracked page
 import * as THREE from 'three';
-import { MindARThree } from '/vendor/mind-ar/mindar-image-three.prod.js';
+import { MindARThree } from 'mind-ar/mindar-image-three.prod.js';
+import { getScene, configured } from '/lib/data.js';
 
 const $ = (s) => document.querySelector(s);
 const startBtn = $('#startBtn');
@@ -15,8 +16,12 @@ let muted = false;
 const players = []; // { target, el, anchor, mesh? }
 
 async function loadScene() {
-  const res = await fetch('/api/scene', { cache: 'no-store' });
-  scene = await res.json();
+  if (!configured) {
+    startMsg.textContent = 'Supabase is not set up yet: fill in public/config.js.';
+    startBtn.textContent = 'Not ready';
+    return;
+  }
+  scene = await getScene();
   if (!scene.ready || scene.targets.length === 0) {
     startMsg.textContent = 'Nothing to show yet. Add pages in the admin first.';
     startBtn.textContent = 'Not ready';
@@ -148,7 +153,7 @@ async function start() {
     console.error(e);
     startBtn.disabled = false;
     startBtn.textContent = 'Try again';
-    startMsg.textContent = 'Could not open the camera. Check camera permission (and that the page is on https).';
+    startMsg.textContent = 'Could not open the camera. Check that this site is allowed to use the camera.';
     return;
   }
   $('#start').hidden = true;
@@ -170,5 +175,5 @@ muteBtn.onclick = () => {
 startBtn.onclick = start;
 loadScene().catch((e) => {
   console.error(e);
-  startMsg.textContent = 'Could not reach the server.';
+  startMsg.textContent = 'Could not load the pages. Check your connection and try again.';
 });
