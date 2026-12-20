@@ -55,3 +55,14 @@ plain text or large empty areas.
 | `DATA_DIR` | `./data` | where pages and media are stored |
 
 For a real deployment, put it behind a host that gives you https (and leave `HTTPS` off).
+
+## Deploy
+
+The repo has a `Dockerfile`, so any host that builds Docker images works. What the host needs:
+
+- `ADMIN_PASSWORD` set (the server refuses to start in production without it)
+- a **persistent volume mounted at `/data`**, otherwise uploaded pages and media are lost on every restart
+- https (all the usual hosts give you this automatically)
+
+On Railway: New project → Deploy from GitHub repo → pick this repo. Then add a Volume with mount path `/data`,
+add the variable `ADMIN_PASSWORD`, and under Networking generate a public domain.
